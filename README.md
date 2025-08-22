@@ -1,10 +1,35 @@
 # rag-best-practices
-A collection of methods, techniques, and best practices to improve Retrieval-Augmented Generation (RAG) systems for better accuracy, efficiency, and reliability.
 
-Domain Specific Prompt:
-Prompt to identify legal clauses, sub clauses and citations from legal document !
+A collection of methods, techniques, and best practices to improve RAG.
+
+---
+
+## 📑 Table of Contents
+
+* [Prompts](#prompts)
+
+  * [Legal Document Information Extractor](#legal-document-information-extractor)
+    * [Prompt](#prompt)
+  * [Adaptive RAG Classifier](#adaptive-rag-classifier)
+    * [Classification-prompt](#classification-prompt)
+* [Contributing](#contributing)
+* [License](#license)
+
+
+
+---
+
+## Prompts
+
+### Legal Document Information Extractor
+
+#### Description
+
+Extracts structured legal information from documents, including clauses, cross-references, footnotes, and statutory citations, and returns the results in JSON.
+
+#### Prompt
+
 ```markdown
-
 Analyze the following document and extract four types of information:
 
 1. Clause and Sub-clause Identifiers  
@@ -74,12 +99,24 @@ Return the result strictly in JSON format under the following structure:
 
 ```
 
+#### Example Output
 
-Domain Specific Prompt:
-Prompt to identify legal clauses, sub clauses and citations from legal document !
+```json
+{
+  "clauses": [...],
+  "internal_cross_references": [...],
+  "footnotes": [...],
+  "source_citations": [...]
+}
+```
 
-Adaptive RAG Prompt 
-🔍 Example Classification Prompt 
+---
+
+### Adaptive RAG Classifier
+
+#### Classification Prompt 
+
+Classifies user queries into **Factual, Analytical, Opinion, or Contextual**, returning only the category name.
 
 ```markdown
 You are a query classifier for an Adaptive RAG system. Given a user query, classify it into one of the following types:
@@ -102,35 +139,20 @@ Query:
 Classifier Output:
 Analytical
 ```
-Examples:
 
-| *User Query*                                                        | *Classified Type*   |
-| ------------------------------------------------------------------- | ------------------- |
-| "What is the capital of Switzerland?"                               | Factual             |
-| "Explain how blockchain technology ensures data integrity."         | Analytical          |
-| "Do you think remote work is better than working from an office?"   | Opinion             |
-| "What are my most recent sales compared to last month?"             | Contextual          |
-| "When was the Declaration of Independence signed?"                  | Factual             |
-| "Compare the economic policies of the last two presidents."         | Analytical          |
-| "What are people saying about the latest iPhone release?"           | Opinion             |
-| "What are some restaurants near my location that serve vegan food?" | Contextual          |
-| "List the symptoms of COVID-19."                                    | Factual             |
-| "How can I improve my time management as a student?"                | Analytical          |
-| "Is electric or gas heating more efficient?"                        | Opinion             |
-| "Show me my recent transactions over \$500."                        | Contextual          |
-| "What’s the average temperature in Tokyo in August?"                | Factual             |
-| "What are the pros and cons of nuclear energy?"                     | Analytical          |
-| "What do experts think about the impact of AI on employment?"       | Opinion             |
-| "How many steps did I take last week?"                              | Contextual          |
-| "Who won the 2022 World Cup?"                                       | Factual             |
-| "How does photosynthesis work in plants?"                           | Analytical          |
-| "Is democracy the best form of government?"                         | Opinion             |
-| "What deadlines do I have this week based on my calendar?"          | Contextual          |
+#### Examples
 
+| *User Query*                                                | *Classified Type* |
+| ----------------------------------------------------------- | ----------------- |
+| "What is the capital of Switzerland?"                       | Factual           |
+| "Compare the economic policies of the last two presidents." | Analytical        |
+| "Do you think remote work is better than office work?"      | Opinion           |
+| "What are my most recent sales compared to last month?"     | Contextual        |
 
-🔍 Possible Additional Query Types
+#### Extended Version
 
-Prompt
+For more detailed classification (Procedural, Clarification, Definition, Comparative, etc.):
+
 ```markdown
 You are an intelligent assistant designed to classify user queries into specific types to improve information retrieval.
 
@@ -159,21 +181,23 @@ Respond with *only the type label* (e.g., "Factual", "Procedural", etc.) and not
 *Type:*
 ```
 
-Examples:
-| *User Query*                                         | *Type*              |
-| ---------------------------------------------------- | ------------------- |
-| "What is the GDP of India in 2023?"                  | Factual             |
-| "Why did the stock market crash in 2008?"            | Causal / Why        |
-| "Define machine learning."                           | Definition          |
-| "How can I set up a Python virtual environment?"     | Procedural / How-To |
-| "Summarize the key points of this article."          | Summarization       |
-| "What’s better: React or Angular?"                   | Comparative         |
-| "Will AI replace most jobs in the next 10 years?"    | Predictive          |
-| "What would happen if gravity suddenly stopped?"     | Hypothetical        |
-| "Can you recommend some good science fiction books?" | Recommendation      |
-| "What do you mean by fine-tuning a model?"           | Clarification       |
+---
 
-🧠 Tips for Using More Types
-Trade-off: More types = more precision, but also more complexity in classification.
-Implementation: Expand the prompt to include descriptions for each type and return one.
-Fallback: If unsure, you can let the model return "Uncertain" or "General" and handle it with a default strategy.
+#### Tips for Usage
+
+* Use **short versions** of prompts when speed is critical.
+* Use **extended versions** when nuanced classification or parsing is needed.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please open issues or PRs with improvements, new prompt types, or better examples.
+
+---
+
+## License
+
+MIT License © 2025
+
+---
